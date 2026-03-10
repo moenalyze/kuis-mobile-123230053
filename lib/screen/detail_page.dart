@@ -13,11 +13,17 @@ class _DetailPageState extends State<DetailPage> {
   bool pressedLike = false;
 
   void _addLikes() {
-    setState(() {
-      widget.news.likes++;
-    });
-
-    pressedLike = true;
+    if(pressedLike) {
+      setState(() {
+        widget.news.likes--;
+        pressedLike = !pressedLike;
+      });
+    } else {
+      setState(() {
+        widget.news.likes++;
+        pressedLike = !pressedLike;
+      });
+    }
   }
 
   @override
@@ -66,8 +72,8 @@ class _DetailPageState extends State<DetailPage> {
                   Row(
                     children: [
                       IconButton(
-                        color: pressedLike ? Colors.red : Colors.grey,
                         onPressed: _addLikes,
+                        color: pressedLike ? Colors.red : Colors.grey,
                         icon: Icon(Icons.favorite),
                       ),
                       Text("${widget.news.likes} likes"),
